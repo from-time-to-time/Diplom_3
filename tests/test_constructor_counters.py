@@ -1,5 +1,7 @@
-from src.pages.home_page import HomePage
 import allure
+
+from src.pages.home_page import HomePage
+
 
 class TestConstructorCounters:
     @allure.title('Проверка увеличения каунтера ингредиентов после перетаскивания в конструктор')

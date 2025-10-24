@@ -1,7 +1,9 @@
+import allure
+
+from src.helpers.ui_steps import UiSteps
 from src.pages.login_page import LoginPage
 from src.pages.profile_page import ProfilePage
-from src.helpers.ui_steps import UiSteps
-import allure
+
 
 class TestPersonalArea:
     @allure.title('Проверка перехода в раздел "История заказов"')

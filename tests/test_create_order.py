@@ -1,5 +1,7 @@
-from src.helpers.ui_steps import UiSteps
 import allure
+
+from src.helpers.ui_steps import UiSteps
+
 
 class TestCreateOrder:
     @allure.title('Проверка создания заказа авторизованным пользователем')

@@ -1,8 +1,10 @@
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from src.locators.base_page_locators import BasePageLocators as B
-from src.config import Config
 import allure
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
+
+from src.config import Config
+from src.locators.base_page_locators import BasePageLocators as B
+
 
 class BasePage:
     def __init__(self, driver, timeout=Config.TIMEOUT):
@@ -15,6 +17,10 @@ class BasePage:
             url = Config.BASE_URL
         self.driver.get(url)
         return self
+
+    @allure.step('Ищем элемент по локатору')
+    def find(self, locator):
+        return self.driver.find_element(*locator)
 
     @allure.step('Ожидаем, пока элемент станет видимым')
     def wait_visible(self, locator):
@@ -42,7 +48,12 @@ class BasePage:
     def get_current_url(self) -> str:
         return self.driver.current_url
 
-# ===== Навигация по хедеру =====
+    @allure.step('Ожидаем, что URL будет содержать подстроку')
+    def wait_url_contains(self, fragment: str):
+        self.wait.until(EC.url_contains(fragment))
+        return self
+
+    # ===== Навигация по хедеру =====
 
     @allure.step('Переходим в «Ленту заказов»')
     def click_order_feed(self) -> "OrderFeedPage":

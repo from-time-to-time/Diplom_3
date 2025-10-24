@@ -1,15 +1,20 @@
-from src.pages.base_page import BasePage
-from selenium.webdriver.support import expected_conditions as EC
-from src.locators.home_page_locators import HomePageLocators as H
-from src.config import Config
 import allure
-from selenium.webdriver import ActionChains
 from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver import ActionChains
+from selenium.webdriver.support import expected_conditions as EC
+
+from src.config import Config
+from src.locators.home_page_locators import HomePageLocators as H
+from src.pages.base_page import BasePage
+
+
 class HomePage(BasePage):
     URL = Config.BASE_URL
+
     @allure.step('Дожидаемся загрузки булок')
     def wait_buns(self):
         return self.wait.until(EC.presence_of_all_elements_located(H.BUN))
+
     @allure.step('Нажимаем на булку')
     def click_on_bun(self, index: int):
         bun = self.wait_buns()[index]
@@ -20,6 +25,7 @@ class HomePage(BasePage):
     @allure.step('Дожидаемся загрузки соусов')
     def wait_sauces(self):
         return self.wait.until(EC.presence_of_all_elements_located(H.SAUCE))
+
     @allure.step('Нажимаем на соус')
     def click_on_sauce(self, index: int):
         sauce = self.wait_sauces()[index]
@@ -30,12 +36,14 @@ class HomePage(BasePage):
     @allure.step('Дожидаемся загрузки начинок')
     def wait_fillings(self):
         return self.wait.until(EC.presence_of_all_elements_located(H.FILLING))
+
     @allure.step('Нажимаем на начинку')
     def click_on_filling(self, index: int):
         filling = self.wait_fillings()[index]
         self.scroll_into_view(filling)
         self.wait.until(EC.element_to_be_clickable(filling)).click()
         return filling
+
     @allure.step('Ожидаем появления модального окна с информацией об ингредиенте')
     def wait_modal_ing(self):
         el = self.wait.until(EC.visibility_of_element_located(H.ING_MODAL))
@@ -96,6 +104,7 @@ class HomePage(BasePage):
         self.drag_to_constructor(filling)
         self.wait.until(lambda d: self.get_counter_for(filling) == 1)
         return filling
+
     @allure.step('Нажимаем на кнопку "Оформить заказ"')
     def click_order_button(self):
         return self.wait.until(EC.element_to_be_clickable(H.ORDER_BUTTON)).click()

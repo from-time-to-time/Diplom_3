@@ -1,7 +1,9 @@
+import allure
+
+from src.pages.forgot_password_page import ForgotPasswordPage
 from src.pages.login_page import LoginPage
 from src.pages.reset_password_page import ResetPasswordPage
-from src.pages.forgot_password_page import ForgotPasswordPage
-import allure
+
 
 class TestPasswordRecovery:
     @allure.title('Проверка перехода на страницу восстановления пароля при нажатии на кнопку "Восстановить пароль"')
@@ -26,7 +28,7 @@ class TestPasswordRecovery:
         assert reset.password_box().is_displayed(), 'Нет поля пароля на странице сброса'
 
     @allure.title('Клик на иконку глаза делает поле ввод пароля активным')
-    def test_click_eye_activates_field(self, driver,user_email):
+    def test_click_eye_activates_field(self, driver, user_email):
         login = LoginPage(driver).open()
         forgot = login.click_forgot_password()
         forgot.filling_email(user_email)
@@ -38,4 +40,3 @@ class TestPasswordRecovery:
 
         classes = (reset.password_box().get_attribute("class"))
         assert "input_status_active" in classes, f'Ожидали класс input_status_active, получили: {classes}'
-

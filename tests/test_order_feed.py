@@ -1,5 +1,8 @@
-from src.helpers.ui_steps import UiSteps
 import allure
+
+from src.helpers.ui_steps import UiSteps
+
+
 class TestOrderFeed:
 
     @allure.title('Проверка открытия модального окна с информацией о заказе')
@@ -20,7 +23,7 @@ class TestOrderFeed:
         home = steps.login(driver, user["email"], user["password"])
         feed = home.click_order_feed()
         feed.wait_list_of_orders()
-        #запомнить изначальные значения каунтеров
+        # запомнить изначальные значения каунтеров
         all_before, today_before = feed.get_counts()
 
         # оформить заказ

@@ -1,12 +1,14 @@
-from selenium.webdriver.support import expected_conditions as EC
-from src.locators.login_page_locators import LoginPageLocators as L
-from src.locators.base_page_locators import BasePageLocators as B
-from src.config import Config
-from src.pages.base_page import BasePage
 import allure
+from selenium.webdriver.support import expected_conditions as EC
+
+from src.config import Config
+from src.locators.base_page_locators import BasePageLocators as B
+from src.locators.login_page_locators import LoginPageLocators as L
+from src.pages.base_page import BasePage
+
 
 class LoginPage(BasePage):
-    URL = f"{Config.BASE_URL}/login"
+    URL = f"{Config.BASE_URL}login"
 
     @allure.step("Открыть страницу авторизации")
     def open(self):

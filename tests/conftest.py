@@ -1,10 +1,13 @@
-import pytest
-from selenium import webdriver
-from src.config import Config
 import random
 import string
-from src.stellar_burger_api import StellarBurgerApi
+
 import allure
+import pytest
+from selenium import webdriver
+
+from src.config import Config
+from src.stellar_burger_api import StellarBurgerApi
+
 
 @pytest.fixture(params=['chrome', 'firefox'], ids=['chrome', 'firefox'])
 def driver(request):
@@ -19,8 +22,10 @@ def driver(request):
     yield browser
     browser.quit()
 
+
 def _rnd(n=10):
     return ''.join(random.choice(string.ascii_lowercase) for _ in range(n))
+
 
 @pytest.fixture
 def user():
@@ -51,6 +56,7 @@ def user():
         api.delete_user(headers={"Authorization": creds["access_token"]})
     except Exception as e:
         print(f"[cleanup] failed for {creds['email']}: {e}")
+
 
 @pytest.fixture
 def user_email():

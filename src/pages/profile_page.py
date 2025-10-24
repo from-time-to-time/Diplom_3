@@ -1,12 +1,15 @@
-from selenium.webdriver.support import expected_conditions as EC
-from src.locators.profile_locators import ProfileLocators as P
-from src.config import Config
-from src.pages.base_page import BasePage
 import allure
+from selenium.webdriver.support import expected_conditions as EC
+
+from src.config import Config
+from src.locators.profile_locators import ProfileLocators as P
+from src.pages.base_page import BasePage
+
 
 class ProfilePage(BasePage):
-    URL = f"{Config.BASE_URL}/account/profile"
-    HISTORY_PATH = "/account/order-history"
+    URL = f"{Config.BASE_URL}account/profile"
+    HISTORY_PATH = "account/order-history"
+
     @allure.step("Кликаем на кнопку 'История заказов'")
     def click_history_button(self):
         self.wait.until(EC.element_to_be_clickable(P.ORDER_HISTORY_BUTTON)).click()

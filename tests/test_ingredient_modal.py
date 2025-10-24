@@ -1,7 +1,9 @@
-from src.pages.home_page import HomePage
 import allure
 import pytest
+
 from src.locators.home_page_locators import HomePageLocators as H
+from src.pages.home_page import HomePage
+
 
 class TestIngredientModal:
 
@@ -29,11 +31,11 @@ class TestIngredientModal:
             modal = home.wait_modal_ing()
             assert modal.is_displayed(), "Модалка ингредиента не появилась"
 
-            header = driver.find_element(*H.ING_MODAL_HEADER)
-            picture = driver.find_element(*H.ING_MODAL_PICTURE)
-            name_el = driver.find_element(*H.ING_NAME)
-            nutrients = driver.find_element(*H.NUTRIENTS)
-            close_btn = driver.find_element(*H.X_BUTTON)
+            header = home.find(H.ING_MODAL_HEADER)
+            picture = home.find(H.ING_MODAL_PICTURE)
+            name_el = home.find(H.ING_NAME)
+            nutrients = home.find(H.NUTRIENTS)
+            close_btn = home.find(H.X_BUTTON)
 
             assert header.is_displayed(), "Нет заголовка модалки"
             assert picture.is_displayed(), "Нет изображения ингредиента"

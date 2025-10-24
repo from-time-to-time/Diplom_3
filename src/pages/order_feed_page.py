@@ -1,10 +1,13 @@
-from src.pages.base_page import BasePage
-from selenium.webdriver.support import expected_conditions as EC
-from src.locators.order_feed_locators import OrderFeedLocators as O
 import allure
+from selenium.webdriver.support import expected_conditions as EC
+
 from src.config import Config
+from src.locators.order_feed_locators import OrderFeedLocators as O
+from src.pages.base_page import BasePage
+
+
 class OrderFeedPage(BasePage):
-    URL = f"{Config.BASE_URL}/feed"
+    URL = f"{Config.BASE_URL}feed"
 
     @allure.step('Ожидаем загрузку ленты')
     def wait_list_of_orders(self):
